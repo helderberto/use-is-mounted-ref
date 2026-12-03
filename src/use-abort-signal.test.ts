@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 
-import { useAbortSignal } from '../use-abort-signal';
+import { useAbortSignal } from './use-abort-signal';
 
 describe('useAbortSignal', () => {
   it('should return an AbortSignal instance', () => {

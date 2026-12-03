@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 
-import { useAbortControllerLifecycle } from '../use-abort-controller-lifecycle';
+import { useAbortControllerLifecycle } from './use-abort-controller-lifecycle';
 
 describe('useAbortControllerLifecycle', () => {
   it('should return an AbortController instance', () => {

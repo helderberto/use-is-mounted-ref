@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 
-import { useLatestAbortSignal } from '../use-latest-abort-signal';
+import { useLatestAbortSignal } from './use-latest-abort-signal';
 
 describe('useLatestAbortSignal', () => {
   it('should return a live AbortSignal per call', () => {

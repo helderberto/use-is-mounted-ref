@@ -10,7 +10,7 @@ This is a React hooks library — all behavior is testable via `renderHook`.
 
 ### Red
 
-Write a failing test in `src/__tests__/<hook-name>.test.ts`:
+Write a failing test in `src/<hook-name>.test.ts`:
 
 - Cover: hook is defined, mounted state, unmounted state, any side effects
 - Use `renderHook` from `@testing-library/react`
@@ -30,5 +30,5 @@ Clean up without breaking tests:
 
 ## Reference patterns
 
-- Mount/unmount: `src/__tests__/use-is-mounted-ref.test.ts`
-- Side effects/cleanup: `src/__tests__/use-abort-controller.test.ts`
+- Mount/unmount: `src/use-is-mounted-ref.test.ts`
+- Side effects/cleanup: `src/use-abort-controller.test.ts`

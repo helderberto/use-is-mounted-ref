@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 
-import { useAbortController } from '../use-abort-controller';
+import { useAbortController } from './use-abort-controller';
 
 describe('useAbortController', () => {
   it('should return an AbortController instance', () => {

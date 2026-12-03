@@ -1,7 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { StrictMode } from 'react';
 
-import { useIsMountedRef } from '../use-is-mounted-ref';
+import { useIsMountedRef } from './use-is-mounted-ref';
 
 describe('useIsMountedRef', () => {
   it('should return current reference object with true value if component is mounted', () => {

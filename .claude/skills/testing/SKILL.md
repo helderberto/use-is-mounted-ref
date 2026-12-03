@@ -9,4 +9,4 @@ compatibility: Designed for Claude Code. Requires Node.js and npm.
 3. Report any failures with file and line references
 4. If all pass, confirm with a summary of test count
 
-Test files are in `src/__tests__/*.test.ts` and use `renderHook` from `@testing-library/react`.
+Test files are in `src/*.test.ts` and use `renderHook` from `@testing-library/react`.

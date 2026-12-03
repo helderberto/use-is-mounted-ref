@@ -5,7 +5,7 @@ React hooks that cancel async work on unmount: `useIsMountedRef`, `useAbortContr
 ## Layout
 
 - Source: `src/*.ts`. Public API only through `src/index.ts`
-- Tests: `src/__tests__/<name>.test.ts`
+- Tests: `src/<name>.test.ts`, next to the hook
 - Build: Vite lib mode to `dist/` (ES, CJS, UMD), declarations via `tsconfig.build.json`
 
 ## Code

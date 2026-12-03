@@ -30,7 +30,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['src/__tests__/**/*.ts'],
+    files: ['src/**/*.test.ts'],
     extends: [vitest.configs.recommended],
     languageOptions: { globals: vitest.environments.env.globals },
     rules: {

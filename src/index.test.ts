@@ -1,4 +1,4 @@
-import { useAbortController, useAbortSignal, useIsMountedRef, useLatestAbortSignal } from '..';
+import { useAbortController, useAbortSignal, useIsMountedRef, useLatestAbortSignal } from './index';
 
 describe('public API', () => {
   it('should expose the hook signatures', () => {

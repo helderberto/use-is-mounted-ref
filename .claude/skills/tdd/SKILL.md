@@ -9,17 +9,23 @@ This is a React hooks library — all behavior is testable via `renderHook`.
 ## Cycle
 
 ### Red
+
 Write a failing test in `src/__tests__/<hook-name>.test.ts`:
+
 - Cover: hook is defined, mounted state, unmounted state, any side effects
 - Use `renderHook` from `@testing-library/react`
 - Run `npm test` and confirm it fails for the right reason
 
 ### Green
+
 Implement the minimum hook code in `src/<hook-name>.ts` to pass:
+
 - Run `npm test` and confirm all tests pass
 
 ### Refactor
+
 Clean up without breaking tests:
+
 - Run `npm run lint` and `npm run test:tsc` to verify
 
 ## Reference patterns

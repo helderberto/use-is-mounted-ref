@@ -51,7 +51,8 @@ function Toast({ onClose }) {
 ```jsx
 const signal = useAbortSignal();
 
-const load = () => fetch('/api/slow', { signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]) });
+const load = () =>
+  fetch('/api/slow', { signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]) });
 ```
 
 Check [browser support](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/any_static) before relying on it.

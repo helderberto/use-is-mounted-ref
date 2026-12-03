@@ -41,7 +41,8 @@ import { useAbortController } from 'use-is-mounted-ref';
 function Upload({ file }) {
   const controller = useAbortController();
 
-  const upload = () => fetch('/api/upload', { method: 'POST', body: file, signal: controller.signal });
+  const upload = () =>
+    fetch('/api/upload', { method: 'POST', body: file, signal: controller.signal });
 
   return (
     <>
@@ -80,7 +81,9 @@ function Search() {
 
   const search = async (query) => {
     try {
-      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, { signal: getSignal() });
+      const res = await fetch(`/api/search?q=${encodeURIComponent(query)}`, {
+        signal: getSignal(),
+      });
       setResults(await res.json());
     } catch (err) {
       if (err.name !== 'AbortError') throw err;

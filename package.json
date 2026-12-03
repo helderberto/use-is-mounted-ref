@@ -13,10 +13,12 @@
     "README.md",
     "CHANGELOG.md"
   ],
+  "prettier": "@helderberto/prettier-config",
   "scripts": {
     "lint": "eslint --max-warnings=0",
     "lint:fix": "npm run lint -- --fix",
-    "format": "prettier --write 'src/**/*.{js,ts,tsx}'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "build": "rm -fr ./dist && vite build && tsc -p tsconfig.build.json --emitDeclarationOnly --noEmit false",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -64,6 +66,7 @@
     "@commitlint/cli": "21.2.4",
     "@commitlint/config-conventional": "21.2.4",
     "@eslint/js": "10.0.1",
+    "@helderberto/prettier-config": "0.1.0",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
     "@testing-library/dom": "10.4.2",

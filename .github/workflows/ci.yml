@@ -30,6 +30,9 @@ jobs:
       - name: Install React ${{ matrix.react }}
         run: npm install --no-save react@${{ matrix.react }} react-dom@${{ matrix.react }}
 
+      - name: Format
+        run: npm run format:check
+
       - name: Linting
         run: npm run lint
 

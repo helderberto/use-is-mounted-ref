@@ -104,7 +104,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Report bugs or suggest ideas in [issues]
 
 ## License
 
-[MIT License](LICENSE) © [helderberto](https://helderberto.com)
+[MIT License](./LICENSE) © [Helder Berto](https://github.com/helderberto)
 
 <!-- prettier-ignore-start -->
 [version-badge]: https://img.shields.io/npm/v/use-is-mounted-ref.svg?style=flat-square

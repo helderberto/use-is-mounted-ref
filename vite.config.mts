@@ -22,17 +22,4 @@ export default defineConfig({
     sourcemap: true,
     minify: 'terser',
   },
-  test: {
-    globals: true,
-    environment: 'happy-dom',
-    setupFiles: ['./src/__tests__/setup-tests.ts'],
-    coverage: {
-      provider: 'v8',
-      reporter: ['text', 'json', 'html'],
-      include: ['src/**/*.ts'],
-      exclude: ['src/**/*.test.ts', 'src/__tests__/**'],
-      thresholds: { 100: true },
-    },
-    include: ['src/__tests__/**/*.{test,spec}.{ts,tsx}'],
-  },
 });

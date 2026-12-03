@@ -8,8 +8,12 @@ export default defineConfig({
       name: 'useIsMountedRef',
       formats: ['es', 'cjs', 'umd'],
       fileName: (format) => {
-        if (format === 'es') return 'use-is-mounted-ref.es.js';
-        if (format === 'cjs') return 'use-is-mounted-ref.cjs.js';
+        if (format === 'es') {
+          return 'use-is-mounted-ref.es.js';
+        }
+        if (format === 'cjs') {
+          return 'use-is-mounted-ref.cjs.js';
+        }
         return 'use-is-mounted-ref.js';
       },
     },

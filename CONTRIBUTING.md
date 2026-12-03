@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use Node 22.12 or later.
+Use the Node version in `.tool-versions`.
 
 ```bash
 npm ci
@@ -14,14 +14,14 @@ npm ci
 | ----------------------- | ---------------------------- |
 | `npm test`              | Runs the Vitest suite        |
 | `npm run test:coverage` | Fails below 100% coverage    |
-| `npm run lint`          | Runs ESLint with Prettier    |
+| `npm run format:check`  | Checks Prettier formatting   |
+| `npm run lint`          | Runs ESLint                  |
 | `npm run typecheck`     | Type-checks source and tests |
 | `npm run build`         | Builds `dist/`               |
 
 ## Git hooks
 
-- **pre-commit**: formats staged files, runs `eslint --fix`, and runs related tests
-- **commit-msg**: rejects messages that are not [Conventional Commits](https://www.conventionalcommits.org)
+[lefthook](https://lefthook.dev) runs a **pre-commit** hook that formats staged files and lints staged TypeScript. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org): semantic-release reads them.
 
 Run `npm run commit` for a guided prompt.
 

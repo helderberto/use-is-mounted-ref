@@ -23,18 +23,18 @@ React hooks that cancel async work on unmount: `useIsMountedRef`, `useAbortContr
 
 - Exact pins only. `.npmrc` sets `save-exact` and `save-prefix=""`. Never hand-write `^` or `~`
 - Run `npm audit fix` after bumps
-- Blocked: TypeScript 7 (typescript-eslint needs <6.1). jsdom 30 and lint-staged 17 (need Node 22.22+)
-- Node 22.12+ locally and in CI
+- Blocked: TypeScript 7 (typescript-eslint needs <6.1)
+- Node from `.tool-versions` locally and in CI
 
 ## Verify
 
-`npm test`, `npm run test:coverage`, `npm run lint`, `npm run typecheck`, `npm run build`
+`npm test`, `npm run test:coverage`, `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm run build`
 
 Packaging changes: also run `npm run check:package`
 
 ## Git
 
-- Atomic Conventional Commits. commitlint enforces them
+- Atomic Conventional Commits. No hook checks them, but semantic-release reads them
 - `docs`, `refactor`, `perf`, `style`, `build` cut a patch release. `chore`, `ci`, `test` don't
 - semantic-release owns `version` and `CHANGELOG.md`. Never edit them by hand
 - npm publishes through trusted publishing (GitHub OIDC). No `NPM_TOKEN` secret

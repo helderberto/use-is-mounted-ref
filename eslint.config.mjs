@@ -10,7 +10,11 @@ export default defineConfig([
   globalIgnores(['dist', 'coverage']),
   {
     files: ['**/*.ts'],
-    extends: [js.configs.recommended, tseslint.configs.recommended, reactHooks.configs.flat.recommended],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+    ],
     languageOptions: { globals: globals.browser },
   },
   {
@@ -29,7 +33,9 @@ export default defineConfig([
     files: ['src/__tests__/**/*.ts'],
     extends: [vitest.configs.recommended],
     languageOptions: { globals: vitest.environments.env.globals },
-    rules: { 'vitest/expect-expect': ['error', { assertFunctionNames: ['expect', 'expectTypeOf'] }] },
+    rules: {
+      'vitest/expect-expect': ['error', { assertFunctionNames: ['expect', 'expectTypeOf'] }],
+    },
   },
   prettierRecommended,
 ]);

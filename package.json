@@ -65,7 +65,7 @@
     "@arethetypeswrong/cli": "0.18.5",
     "@helderberto/eslint-config": "0.1.0",
     "@helderberto/lefthook-config": "0.1.0",
-    "@helderberto/prettier-config": "0.1.0",
+    "@helderberto/prettier-config": "0.1.1",
     "@helderberto/tsconfig": "0.1.0",
     "@helderberto/vitest-config": "0.1.0",
     "@semantic-release/changelog": "6.0.3",

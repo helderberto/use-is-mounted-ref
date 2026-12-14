@@ -45,6 +45,29 @@ jobs:
       - name: Build
         run: npm run build
 
+  changelog:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          # release check diffs the branch against its base.
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .tool-versions
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      # A merge to main releases what [Unreleased] lists, so every shipped change needs an entry.
+      - name: Check changelog
+        run: npm run release -- check --base "origin/$GITHUB_BASE_REF"
+
   release:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

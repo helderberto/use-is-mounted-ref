@@ -25,4 +25,5 @@ Skip it for typos, config, or version bumps.
 
 - [ ] Test written first, Strict Mode covered
 - [ ] `npm run test:coverage` stays at 100%
+- [ ] Shipped change: entry under `## [Unreleased]` in `CHANGELOG.md`
 - [ ] Packaging change: `npm run check:package` passes

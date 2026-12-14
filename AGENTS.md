@@ -20,8 +20,9 @@ Packaging changes: also run `npm run check:package`
 
 ## Git
 
-- semantic-release reads commit types. `docs`, `refactor`, `perf`, `style`, `build` cut a patch release. `chore`, `ci`, `test` don't
-- semantic-release owns `version` and `CHANGELOG.md`. Never edit them by hand
+- A shipped change adds an entry under `## [Unreleased]` in `CHANGELOG.md`: `npm run release -- draft`, then edit. Dev-only changes add none
+- A push to main with entries under `[Unreleased]` releases: `Removed` cuts a major, `Added`, `Changed`, `Deprecated` a minor, `Fixed`, `Security` a patch
+- Never edit `version` or released `CHANGELOG.md` sections by hand
 - npm publishes through trusted publishing (GitHub OIDC). No `NPM_TOKEN` secret
 - Run `git pull --rebase origin main` before pushing
 - Breaking packaging changes (`exports` map, `.mjs`) wait for a major

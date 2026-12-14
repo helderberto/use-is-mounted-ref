@@ -21,7 +21,7 @@ npm ci
 
 ## Git hooks
 
-[lefthook](https://lefthook.dev) runs a **pre-commit** hook that formats staged files and lints staged TypeScript. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org): semantic-release reads them.
+[lefthook](https://lefthook.dev) runs a **pre-commit** hook that formats staged files and lints staged TypeScript. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org): `npm run release -- draft` reads them.
 
 Run `npm run commit` for a guided prompt.
 
@@ -34,4 +34,4 @@ Run `npm run commit` for a guided prompt.
 
 ## Releases
 
-[semantic-release](https://github.com/semantic-release/semantic-release) publishes from `main`. It sets the version and updates `CHANGELOG.md` from commit types, so don't edit either by hand.
+A change that ships adds an entry under `## [Unreleased]` in `CHANGELOG.md`. Run `npm run release -- draft`, then edit it. A push to `main` with entries there bumps the version, tags it and publishes to npm through [@helderberto/release](https://www.npmjs.com/package/@helderberto/release).

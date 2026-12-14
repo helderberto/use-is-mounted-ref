@@ -1,6 +1,6 @@
 # AGENTS.md
 
-React hooks that cancel async work on unmount: `useIsMountedRef`, `useAbortController`, `useAbortSignal`.
+React hooks that cancel async work on unmount: `useIsMountedRef`, `useAbortController`, `useAbortSignal`, `useLatestAbortSignal`.
 
 ## Layout
 

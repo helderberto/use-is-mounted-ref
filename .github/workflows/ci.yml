@@ -49,15 +49,18 @@ jobs:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    concurrency:
+      group: release
+      cancel-in-progress: false
     permissions:
       contents: write
-      issues: write
-      pull-requests: write
       id-token: write
     steps:
+      # Queued runs check out main's tip, so each sees earlier releases.
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Setup Node
@@ -69,10 +72,30 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build
-        run: npm run build
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Release
-        run: npm run release
+      - name: Cut
+        id: cut
+        run: npm run release -- cut
+
+      - name: Push release
+        if: steps.cut.outputs.releases != '[]'
+        run: git push --atomic origin HEAD:main --tags
+
+      # Skips versions already on npm, so a rerun retries a failed publish.
+      - name: Publish
+        run: npm run release -- publish
+
+      - name: GitHub release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version package.json)
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null && ! gh release view "$tag" >/dev/null 2>&1; then
+            awk -v v="[$version]" 'index($0, "## " v) == 1 { f = 1; next } /^## \[/ { f = 0 } f' CHANGELOG.md > notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --verify-tag
+          fi
